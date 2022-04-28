@@ -1,0 +1,4 @@
+このWikiには、『実用 Go言語』の正誤表をまとめています。
+
+
+- `第1刷の正誤表 <https://github.com/oreilly-japan/practical-go-programming/wiki/Eratta_1e_rev1>`__
