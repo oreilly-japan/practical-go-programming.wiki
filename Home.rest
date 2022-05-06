@@ -2,3 +2,4 @@
 
 
 - `第1刷の正誤表 <https://github.com/oreilly-japan/practical-go-programming/wiki/Eratta_1e_rev1>`__
+- `第2刷の正誤表 <https://github.com/oreilly-japan/practical-go-programming/wiki/Eratta_1e_rev2>`__
