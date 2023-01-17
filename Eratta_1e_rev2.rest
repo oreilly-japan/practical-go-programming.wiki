@@ -56,12 +56,22 @@ p45 2.3.3 Price関数の形
 ---------------------------------
 
 **誤**
-   ``func (s Season) Price(price float64) bool {``
-
+   
+   .. code::
+      func (s Season) Price(price float64) bool {
+         if s == Peak {
+            return s + 200 // 繁忙期のみ割増料金
+         }
+         return s
+      }
 **正**
-   ``func (s Season) Price(price float64) float {``
-
-
+   .. code::
+      func (s Season) Price(price float64) float {
+         if s == Peak {
+            return price + 200 // 繁忙期のみ割増料金
+         }
+         return price
+      }
 
 p80 3.9.1の末尾
 ---------------------------------
@@ -145,6 +155,13 @@ p193 8.3.4 ページ下部のコード例中 Contry構造体
    Pupulation int  'csv:"人口"'
 
 
+p196 8.4.3 構造体のタグ
+---------------------------------
+
+**誤**
+   ``ISBN        string `fixed:"1,18"` ``
+**正**
+   ``ISBN        string `fixed:"1,17"` ``
 
 p199 9章 本文2行目
 ---------------------------------
@@ -155,6 +172,14 @@ p199 9章 本文2行目
    Amazon DynamoDB
 
 ※p217 下から9行目も同様
+
+p207-208 9.2.3　トランザクションラッパーでトランザクション制御を実装と分離する方法のサンプルコード
+------------------------------------------------------------------------------------------------
+
+※ 紙面に掲載しているコードにトランザクションの問題があることが分かりました。下記のコードをアップデートしていますので、ご査収ください
+
+https://github.com/oreilly-japan/practical-go-programming/blob/master/ch09/transaction/wrapper/main.go
+
 
 p232 10.2.1 11行目
 ---------------------------------
@@ -181,6 +206,7 @@ p235 コード例下から11行目より
       out = append(out, "UserNameは1 ~ 15文字です")
 
 p245 10.5.2 ページ最後のレスポンスボディを出力するコード例
+------------------------------------------------------------------
 
 **誤**
    ::
@@ -258,6 +284,18 @@ p388 16.7 下から6行目
    ``FakeFuturePromise()``\ を呼ぶと
 **正**
    ``MakeFuturePromise()``\ を呼ぶと
+
+p391 下から15行目コード例の1行目
+-------------------------------------
+
+**誤**
+   .. code::
+      var tokenContextKey = struct{}{}
+**正**
+.. code::
+      type contextKey struct{}
+      var tokenContextKey contextKey = struct{}{}
+
 
 p399 A.1 下から7行目
 -------------------------------------
