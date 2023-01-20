@@ -52,6 +52,22 @@ p40 2.2.2 下から14行目のコードブロック
        fmt.Printf("key1[%d]: %v\n", i, v)
    }
 
+p43 2.3.1 コード例
+---------------------------------
+
+**誤**
+   .. code::
+      type (c Consumers) RequiredFollows() Consumers {
+         return c.activeConsumer().expires(time.Now().AddDate(0, 1, 0)).sortByExpiredAt()
+      }
+**正**
+   .. code::
+      func (c Consumers) RequiredFollows() Consumers {
+         return c.activeConsumer().expires(time.Now().AddDate(0, 1, 0)).sortByExpiredAt()
+      }
+
+※ このコード例中、4つの ``type`` 宣言はすべて同様に ``func`` の誤りです
+
 p45 2.3.3 Price関数の形
 ---------------------------------
 
